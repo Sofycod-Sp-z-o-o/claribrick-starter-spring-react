@@ -92,6 +92,8 @@ Roles: `admin` and `user`; protect an endpoint with `@PreAuthorize("hasRole('ADM
 
 `.github/workflows/deploy-staging.yml` publishes to Cloud Run when you start it: *Actions → Deploy to staging → Run workflow*. The Google Cloud project and the region are
 **parameters** of the workflow (the inputs `project_id` and `region`, or the repository variables `GCP_PROJECT_ID` and `GCP_REGION`); no code change is needed.
+There is no automatic deploy on push: the workflow runs only when you start it. The service, the migration job (`<service>-migrate`) and the image are named after the
+repository (`<repository name>-staging`, unless you set `CLOUD_RUN_SERVICE`), so every project created from this template gets its own service and none of them deploys into another's.
 It uses **Workload Identity Federation**: GitHub proves who it is to Google, so no key is stored. The database settings come from **Secret Manager** through `--set-secrets`;
 the workflow only holds the references, never the values, and prints none. The Flyway migrations run as a Cloud Run job **before** the new revision gets traffic; a failed
 migration stops the deploy. The new revision is deployed without traffic, then gets it, and the health check must answer 200, otherwise traffic goes back to the previous revision.

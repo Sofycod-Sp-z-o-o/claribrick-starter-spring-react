@@ -2,7 +2,9 @@ name: Deploy to staging
 
 # Google Cloud Run (staging) through Workload Identity Federation: no key is stored anywhere. Setup and rollback: README.md ("Deploy to staging").
 # The project and the region are parameters: the inputs of a manual run, or the repository variables GCP_PROJECT_ID and GCP_REGION.
-# Runs only when started by hand (Actions -> Deploy to staging -> Run workflow); add a `push` trigger when you want a deploy on every merge.
+# Runs only when started by hand (Actions -> Deploy to staging -> Run workflow); there is no push trigger, so nothing is deployed by a merge.
+# The Cloud Run service, the migration job and the image are named after the repository (github.event.repository.name), so projects
+# created from this template never deploy into the same service.
 on:
   workflow_dispatch:
     inputs:
