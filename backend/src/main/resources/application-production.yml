@@ -1,0 +1,6 @@
+# The interactive API documentation is for development and tests only.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

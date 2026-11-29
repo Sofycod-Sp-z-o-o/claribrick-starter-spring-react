@@ -1,0 +1,21 @@
+# environment (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# java / gradle
+backend/build/
+backend/.gradle/
+backend/.kotlin/
+*.class
+hs_err_pid*
+
+# node
+node_modules/
+frontend/dist/
+coverage/
+
+# editors and os
+.idea/
+.vscode/
+.DS_Store
